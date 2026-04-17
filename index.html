@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포커 GTO 레인지 비교 | UTG vs Button</title>
+  <meta name="description" content="8-max MTT 100bb 스택에서 UTG와 버튼의 오픈 레인지 및 EV 값을 비교하는 GTO 분석 도구" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">♠</span>
+        <span class="logo-text">GTO Range Overlay</span>
+      </div>
+      <div class="header-meta">
+        <span class="badge">8-Max MTT</span>
+        <span class="badge">100bb Stack</span>
+        <span class="badge">HU2NL Solver</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>UTG <span class="vs-text">vs</span> Button</h1>
+      <p class="hero-sub">오픈 레인지 & EV 값 비교 분석 — 포지션이 핸드를 어떻게 바꾸는가</p>
+
+      <div class="legend-bar">
+        <div class="legend-item">
+          <span class="dot dot-both"></span>
+          <span>공통 오픈 (UTG + BU)</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-bu-only"></span>
+          <span>버튼에서만 오픈 (BU 확장 레인지)</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-fold"></span>
+          <span>공통 폴드</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot dot-utg-mixed"></span>
+          <span>UTG 믹싱 (부분 오픈)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="view-toggle" role="tablist">
+        <button class="tab-btn active" id="tab-overlay" role="tab" onclick="setView('overlay')">오버레이 뷰</button>
+        <button class="tab-btn" id="tab-utg" role="tab" onclick="setView('utg')">UTG 단독</button>
+        <button class="tab-btn" id="tab-bu" role="tab" onclick="setView('bu')">버튼 단독</button>
+        <button class="tab-btn" id="tab-ev" role="tab" onclick="setView('ev')">EV 차이</button>
+      </div>
+      <div class="info-box" id="info-box">
+        <span class="info-icon">ℹ️</span>
+        <span id="info-text">셀을 클릭하면 해당 핸드의 상세 정보를 볼 수 있습니다</span>
+      </div>
+    </div>
+
+    <div class="grid-wrapper">
+      <div class="grid-container" id="range-grid"></div>
+    </div>
+
+    <section class="stats-section">
+      <h2 class="section-title">포지션별 레인지 통계</h2>
+      <div class="stats-grid">
+        <div class="stat-card stat-utg">
+          <div class="stat-pos">UTG</div>
+          <div class="stat-label">오픈 레인지</div>
+          <div class="stat-value" id="utg-range-pct">—</div>
+          <div class="stat-sub" id="utg-combo-count">— combos</div>
+        </div>
+        <div class="stat-card stat-bu">
+          <div class="stat-pos">Button</div>
+          <div class="stat-label">오픈 레인지</div>
+          <div class="stat-value" id="bu-range-pct">—</div>
+          <div class="stat-sub" id="bu-combo-count">— combos</div>
+        </div>
+        <div class="stat-card stat-diff">
+          <div class="stat-pos">확장</div>
+          <div class="stat-label">BU 추가 레인지</div>
+          <div class="stat-value" id="extra-range-pct">—</div>
+          <div class="stat-sub" id="extra-combo-count">— combos 더 오픈</div>
+        </div>
+        <div class="stat-card stat-ev">
+          <div class="stat-pos">평균 EV</div>
+          <div class="stat-label">공통 핸드 EV 증가</div>
+          <div class="stat-value" id="avg-ev-diff">—</div>
+          <div class="stat-sub">BU - UTG (공통 오픈 핸드)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="top-ev-section">
+      <h2 class="section-title">EV 차이 TOP 핸드</h2>
+      <div class="ev-table-wrapper">
+        <table class="ev-table">
+          <thead>
+            <tr>
+              <th>핸드</th>
+              <th>UTG EV</th>
+              <th>BU EV</th>
+              <th>EV 상승폭</th>
+              <th>배율</th>
+            </tr>
+          </thead>
+          <tbody id="ev-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" style="display:none"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
